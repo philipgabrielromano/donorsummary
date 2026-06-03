@@ -1,0 +1,54 @@
+# Render Blueprint — Daily Donor Count Anomaly Reporter
+# Deploy as a cron job on Render's free tier
+#
+# Usage:
+#   1. Push this repo to GitHub
+#   2. Go to Render Dashboard → New → Blueprint
+#   3. Connect your GitHub repo
+#   4. Render will auto-detect this render.yaml
+#   5. Add your environment variables in the Render dashboard
+
+services:
+  - type: cron
+    name: donor-count-reporter
+    runtime: python
+    schedule: "00 12 * * *"  # 8:00 AM EST (12:00 UTC), every day
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: AZURE_TENANT_ID
+        sync: false
+      - key: AZURE_CLIENT_ID
+        sync: false
+      - key: AZURE_CLIENT_SECRET
+        sync: false
+      - key: MAILBOX_USER
+        sync: false
+      - key: EMAIL_SUBJECT_FILTER
+        value: Donor
+      - key: EMAIL_SENDER_FILTER
+        sync: false
+      - key: RECIPIENT_EMAILS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o
+      - key: COMPANY_NAME
+        sync: false
+      - key: REPORT_NAME
+        value: Daily Donor Count Report
+      - key: FULL_REPORT_URL
+        sync: false
+      - key: OUTLIER_Z_THRESHOLD
+        value: "2.0"
+      - key: OUTLIER_PCT_THRESHOLD
+        value: "40"
+      - key: OUTLIER_MIN_ABS_CHANGE
+        value: "3"
+      - key: FLAG_ZERO_LOCATIONS
+        value: "true"
+      - key: MONTHLY_ENTRY_LOCATIONS
+        value: "City Mission,Donation Station,Home Pickups"
+      - key: LOG_LEVEL
+        value: INFO
