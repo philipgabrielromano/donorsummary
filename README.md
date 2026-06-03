@@ -137,6 +137,21 @@ cp .env.example .env   # then edit with your values
 python main.py
 ```
 
+The app **automatically loads your `.env` file** at startup (via `python-dotenv`), so a local
+`python main.py` picks up your values with no extra steps. On hosted platforms (e.g. Render),
+real environment variables take precedence and the `.env` file is simply ignored if absent.
+
+### Required Microsoft / Azure variables
+
+These four must be set for the app to read and send mail via Microsoft Graph:
+
+| Variable | What it is |
+|----------|------------|
+| `AZURE_TENANT_ID` | Directory (tenant) ID from your Entra ID app registration |
+| `AZURE_CLIENT_ID` | Application (client) ID of the app registration |
+| `AZURE_CLIENT_SECRET` | A client secret **value** (not the secret ID) |
+| `MAILBOX_USER` | The mailbox to read the report from / send as (e.g. `reports@yourorg.com`) |
+
 ### Test individual components
 
 ```python

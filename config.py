@@ -53,7 +53,22 @@ class Config:
 
     @classmethod
     def from_env(cls) -> "Config":
-        """Load configuration from environment variables."""
+        """Load configuration from environment variables.
+
+        Loads a local .env file if present (via python-dotenv) so that running
+        `python main.py` locally picks up your values automatically. On hosted
+        platforms like Render, real environment variables take precedence and a
+        missing .env file is simply ignored.
+        """
+        try:
+            from dotenv import load_dotenv
+
+            # override=False → real environment variables win over .env entries
+            load_dotenv(override=False)
+        except ImportError:
+            # python-dotenv not installed; rely on real environment variables only.
+            pass
+
         return cls(
             azure_tenant_id=os.environ.get("AZURE_TENANT_ID", ""),
             azure_client_id=os.environ.get("AZURE_CLIENT_ID", ""),
