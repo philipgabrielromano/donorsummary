@@ -8,6 +8,12 @@ Orchestrates the complete pipeline:
 4. Send a polished HTML email to the recipient list
 """
 
+# First, before requests and the OpenAI client are imported below. Does nothing
+# unless OTEL_EXPORTER_OTLP_ENDPOINT is set (see tracing.py).
+import tracing
+
+tracing.setup_tracing()
+
 import logging
 import sys
 
@@ -148,4 +154,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    tracing.run_job(main)

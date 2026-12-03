@@ -3,3 +3,9 @@ requests>=2.31.0,<3.0
 pdfplumber>=0.10.0,<1.0
 openai>=1.30.0,<2.0
 python-dotenv>=1.0.0,<2.0
+# Tracing, used only when OTEL_EXPORTER_OTLP_ENDPOINT is set (see tracing.py).
+# Exact pins: these packages are released together and must match each other.
+opentelemetry-sdk==1.45.3
+opentelemetry-exporter-otlp-proto-http==1.45.3
+opentelemetry-instrumentation-requests==0.66b3
+opentelemetry-instrumentation-httpx==0.66b3
